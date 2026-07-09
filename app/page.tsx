@@ -69,7 +69,8 @@ export default function Home() {
         body: JSON.stringify({ text }),
       });
       if (!res.ok || !audioCtxRef.current) {
-        setStatus("● prêt");
+        const errBody = await res.json().catch(() => null);
+        setStatus(errBody?.error ? `● voix indisponible : ${errBody.error.slice(0, 80)}` : "● voix indisponible");
         return;
       }
       const blob = await res.blob();
