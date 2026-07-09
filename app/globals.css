@@ -1,0 +1,201 @@
+:root {
+  --bg: #05070a;
+  --panel: #0b1016;
+  --accent: #4dfff0;
+  --accent-dim: #1a4d47;
+  --text: #d9f5f2;
+  --text-dim: #6f8a87;
+  --danger: #ff5c5c;
+  --pulse: 0;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 30%, #0c1620 0%, var(--bg) 70%);
+  color: var(--text);
+  font-family: "SF Mono", "JetBrains Mono", Consolas, monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.hud {
+  width: 100%;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.reactor-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 24px;
+}
+
+.reactor {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.reactor-core {
+  position: absolute;
+  inset: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #eafffb 0%, var(--accent) 40%, var(--accent-dim) 100%);
+  box-shadow: 0 0 calc(20px + var(--pulse) * 60px) calc(4px + var(--pulse) * 20px) var(--accent);
+  transition: box-shadow 60ms linear;
+}
+
+.reactor-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--accent-dim);
+  animation: spin linear infinite;
+}
+.ring-1 { inset: 0; animation-duration: 18s; border-color: rgba(77,255,240,.25); }
+.ring-2 { inset: 24px; animation-duration: 12s; animation-direction: reverse; border-color: rgba(77,255,240,.35); }
+.ring-3 { inset: 48px; animation-duration: 9s; border-color: rgba(77,255,240,.5); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.status-line {
+  font-size: 13px;
+  letter-spacing: .05em;
+  color: var(--accent);
+  opacity: .85;
+  min-height: 18px;
+}
+
+.panel {
+  background: linear-gradient(180deg, var(--panel), #080b0f);
+  border: 1px solid var(--accent-dim);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 480px;
+}
+
+.log {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.5;
+  font-size: 14px;
+  max-width: 92%;
+}
+.bubble.user {
+  align-self: flex-end;
+  background: #142027;
+  color: var(--text);
+}
+.bubble.jarvis {
+  align-self: flex-start;
+  background: rgba(77,255,240,.08);
+  border: 1px solid var(--accent-dim);
+  color: var(--accent);
+}
+.bubble .notes-used {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.action-card {
+  align-self: flex-start;
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  max-width: 92%;
+  color: var(--text);
+  background: rgba(77,255,240,.04);
+}
+.action-card h4 { margin: 0 0 8px; color: var(--accent); font-size: 12px; letter-spacing: .05em; }
+.action-card pre { white-space: pre-wrap; font-family: inherit; margin: 4px 0; }
+.action-card select {
+  margin-top: 6px;
+  width: 100%;
+  background: #0d1319;
+  border: 1px solid var(--accent-dim);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 12px;
+}
+.action-card button {
+  margin-top: 10px;
+  background: var(--accent);
+  color: #04201c;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.action-card button:disabled { opacity: .5; cursor: wait; }
+.action-card .result { margin-top: 8px; color: var(--text-dim); }
+.action-card img, .action-card video { max-width: 100%; border-radius: 6px; margin-top: 8px; }
+
+.text-form { display: flex; gap: 8px; }
+.text-form input {
+  flex: 1;
+  background: #0d1319;
+  border: 1px solid var(--accent-dim);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13px;
+}
+.text-form button {
+  background: transparent;
+  border: 1px solid var(--accent-dim);
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.mic-btn {
+  align-self: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: rgba(77,255,240,.06);
+  color: var(--accent);
+  font-size: 22px;
+  cursor: pointer;
+}
+.mic-btn.listening {
+  background: var(--accent);
+  color: #04201c;
+  box-shadow: 0 0 24px var(--accent);
+}
